@@ -270,6 +270,44 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 14: Level 9 - Dragon's Stronghold
+LEVEL_DEFS.push({
+  id: 9,
+  name: "Dragon's Stronghold",
+  theme: 'dragon',
+  sky: ['#260a0a', '#591616'],
+  timeLimit: 150,
+  spawn: { x: 60, y: 520 },
+  hint: 'Activate all 3 stronghold switches and defeat the guards to reach the Champion!',
+  platforms: [
+    { x: 0, y: 610, w: 280, h: 120, color: '#402626' },
+    { x: 320, y: 540, w: 160, h: 24, color: '#5c3434', collapsing: true },
+    { x: 540, y: 470, w: 200, h: 24, color: '#5c3434' },
+    { x: 800, y: 540, w: 150, h: 24, color: '#5c3434', collapsing: true },
+    { x: 980, y: 610, w: 300, h: 120, color: '#402626' },
+    { x: 540, y: 310, w: 200, h: 24, color: '#733f3f' },
+  ],
+  obstacles: [
+    { id: 'l9-m1', x: 600, y: 390, w: 54, h: 80, hp: 90, maxHp: 90, kind: 'reinforced', points: 160 },
+    { id: 'l9-r1', x: 1020, y: 530, w: 54, h: 80, hp: 70, maxHp: 70, kind: 'stone', points: 110 },
+  ],
+  enemies: [
+    { kind: 'armored', x: 660, y: 402, minX: 540, maxX: 710 },
+    { kind: 'fire', x: 1080, y: 548, minX: 990, maxX: 1150 },
+    { kind: 'guardian', x: 580, y: 244, minX: 540, maxX: 700 },
+  ],
+  hazards: [
+    { kind: 'lava', x: 280, y: 645, w: 700, h: 75 },
+    { kind: 'fireTrap', x: 200, y: 582, w: 46, h: 28 },
+  ],
+  switches: [
+    { id: 'l9-sw1', x: 140, y: 564, w: 34, h: 46, activated: false },
+    { id: 'l9-sw2', x: 620, y: 264, w: 34, h: 46, activated: false },
+    { id: 'l9-sw3', x: 1100, y: 564, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
