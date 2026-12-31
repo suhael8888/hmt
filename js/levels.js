@@ -33,6 +33,40 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true },
 });
 
+// Phase 7: Level 2 - Forge of Destruction
+LEVEL_DEFS.push({
+  id: 2,
+  name: 'Forge of Destruction',
+  theme: 'forge',
+  sky: ['#2b130f', '#521e14'],
+  timeLimit: 130,
+  spawn: { x: 70, y: 520 },
+  hint: 'Activate the forge switch [E] and smash metal barriers with Heavy Smash [K].',
+  platforms: [
+    { x: 0, y: 610, w: 340, h: 120, color: '#47312e' },
+    { x: 520, y: 610, w: 300, h: 120, color: '#47312e' },
+    { x: 960, y: 610, w: 320, h: 120, color: '#47312e' },
+    { x: 350, y: 520, w: 140, h: 22, color: '#7a4b3a', moving: true, minX: 330, maxX: 430, speed: 65, dir: 1 },
+    { x: 820, y: 460, w: 130, h: 22, color: '#7a4b3a', moving: true, minX: 790, maxX: 890, speed: 80, dir: -1 },
+  ],
+  obstacles: [
+    { id: 'l2-m1', x: 580, y: 530, w: 54, h: 80, hp: 75, maxHp: 75, kind: 'metal', points: 120 },
+    { id: 'l2-c1', x: 240, y: 560, w: 50, h: 50, hp: 25, maxHp: 25, kind: 'crate', points: 50 },
+  ],
+  enemies: [
+    { kind: 'warrior', x: 640, y: 546, minX: 540, maxX: 780 },
+    { kind: 'grunt', x: 1030, y: 550, minX: 970, maxX: 1120 },
+  ],
+  hazards: [
+    { kind: 'lava', x: 340, y: 645, w: 180, h: 75 },
+    { kind: 'lava', x: 820, y: 645, w: 140, h: 75 },
+  ],
+  switches: [
+    { id: 'l2-sw1', x: 190, y: 564, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
