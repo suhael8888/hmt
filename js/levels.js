@@ -236,6 +236,40 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 13: Level 8 - Mechanical Dungeon
+LEVEL_DEFS.push({
+  id: 8,
+  name: 'Mechanical Dungeon',
+  theme: 'mechanical',
+  sky: ['#1b1f26', '#333b47'],
+  timeLimit: 135,
+  spawn: { x: 70, y: 520 },
+  hint: 'Time your jumps past moving machinery and smash reinforced barriers!',
+  platforms: [
+    { x: 0, y: 610, w: 300, h: 120, color: '#454e5c' },
+    { x: 340, y: 520, w: 180, h: 24, color: '#5c6678', moving: true, minX: 320, maxX: 460, speed: 95, dir: 1 },
+    { x: 600, y: 460, w: 200, h: 24, color: '#5c6678' },
+    { x: 900, y: 610, w: 380, h: 120, color: '#454e5c' },
+  ],
+  obstacles: [
+    { id: 'l8-m1', x: 660, y: 380, w: 56, h: 80, hp: 90, maxHp: 90, kind: 'reinforced', points: 150 },
+    { id: 'l8-m2', x: 970, y: 530, w: 56, h: 80, hp: 90, maxHp: 90, kind: 'reinforced', points: 150 },
+  ],
+  enemies: [
+    { kind: 'mech', x: 720, y: 394, minX: 600, maxX: 760 },
+    { kind: 'mech', x: 1050, y: 544, minX: 960, maxX: 1140 },
+  ],
+  hazards: [
+    { kind: 'crusher', x: 430, y: 200, w: 72, h: 48, minY: 160, maxY: 460, speed: 150, dir: 1 },
+    { kind: 'pit', x: 300, y: 690, w: 600, h: 40 },
+  ],
+  switches: [
+    { id: 'l8-sw1', x: 200, y: 564, w: 34, h: 46, activated: false },
+    { id: 'l8-sw2', x: 760, y: 414, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
