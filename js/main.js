@@ -1,12 +1,35 @@
+import { MenuManager, drawMenuHero } from './menu.js';
+
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+const overlay = document.getElementById('ui-overlay');
 
 const STATE = {
   width: canvas.width,
   height: canvas.height,
   lastTime: 0,
   elapsed: 0,
+  mode: 'menu',
+  unlockedLevels: 1,
+  highScores: {},
 };
+
+const LEVEL_STUBS = [
+  'Training Ground', 'Forge of Destruction', 'Crystal Cavern',
+  'Collapsing Fortress', 'Volcanic Battlefield', 'Frozen Kingdom',
+  'Shadow Arena', 'Mechanical Dungeon', "Dragon's Stronghold", 'Hammer Champion',
+].map((name) => ({ name }));
+
+const menu = new MenuManager(overlay, {
+  onPlay: () => { STATE.mode = 'playing'; menu.clear(); },
+  onLevels: () => menu.renderLevelSelect(LEVEL_STUBS, STATE.unlockedLevels, STATE.highScores),
+  onHowTo: () => menu.renderHowToPlay(),
+  onToggleSound: () => !menu.soundEnabled,
+  onBack: () => menu.renderMenu(STATE.unlockedLevels, STATE.highScores),
+  onSelectLevel: () => { STATE.mode = 'playing'; menu.clear(); },
+});
+
+menu.renderMenu(STATE.unlockedLevels, STATE.highScores);
 
 function update(dt) {
   STATE.elapsed += dt;
@@ -20,14 +43,9 @@ function render() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, STATE.width, STATE.height);
 
-  ctx.fillStyle = '#f5b942';
-  ctx.font = 'bold 64px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('HAMMER TIME', STATE.width / 2, STATE.height / 2 - 20);
-
-  ctx.fillStyle = '#d4c8e0';
-  ctx.font = '20px Segoe UI, sans-serif';
-  ctx.fillText('Phase 1 — Engine Initialized', STATE.width / 2, STATE.height / 2 + 28);
+  if (STATE.mode === 'menu') {
+    drawMenuHero(ctx, STATE.width, STATE.height, STATE.elapsed);
+  }
 }
 
 function loop(timestamp) {
