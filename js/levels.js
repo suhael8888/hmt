@@ -67,6 +67,40 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 8: Level 3 - Crystal Cavern
+LEVEL_DEFS.push({
+  id: 3,
+  name: 'Crystal Cavern',
+  theme: 'crystal',
+  sky: ['#0d1e33', '#1d3c5e'],
+  timeLimit: 135,
+  spawn: { x: 70, y: 520 },
+  hint: 'Shatter crystals and activate the cavern switch to unlock the gate.',
+  platforms: [
+    { x: 0, y: 610, w: 300, h: 120, color: '#274059' },
+    { x: 380, y: 530, w: 220, h: 26, color: '#335c81' },
+    { x: 690, y: 470, w: 210, h: 26, color: '#335c81' },
+    { x: 960, y: 610, w: 320, h: 120, color: '#274059' },
+    { x: 460, y: 380, w: 180, h: 24, color: '#3d709c' },
+  ],
+  obstacles: [
+    { id: 'l3-cr1', x: 470, y: 460, w: 46, h: 70, hp: 40, maxHp: 40, kind: 'crystal', points: 100 },
+    { id: 'l3-cr2', x: 760, y: 400, w: 46, h: 70, hp: 40, maxHp: 40, kind: 'crystal', points: 100 },
+    { id: 'l3-cr3', x: 1010, y: 540, w: 46, h: 70, hp: 40, maxHp: 40, kind: 'crystal', points: 100 },
+  ],
+  enemies: [
+    { kind: 'guardian', x: 520, y: 464, minX: 390, maxX: 560 },
+    { kind: 'warrior', x: 1040, y: 546, minX: 980, maxX: 1120 },
+  ],
+  hazards: [
+    { kind: 'pit', x: 300, y: 690, w: 660, h: 40 },
+  ],
+  switches: [
+    { id: 'l3-sw1', x: 520, y: 334, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
