@@ -168,6 +168,39 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 11: Level 6 - Frozen Kingdom
+LEVEL_DEFS.push({
+  id: 6,
+  name: 'Frozen Kingdom',
+  theme: 'ice',
+  sky: ['#162d47', '#427aa1'],
+  timeLimit: 130,
+  spawn: { x: 70, y: 520 },
+  hint: 'Slippery ice platforms! Watch your momentum and smash frozen barriers.',
+  platforms: [
+    { x: 0, y: 610, w: 340, h: 120, color: '#6ba8c9', ice: true },
+    { x: 400, y: 520, w: 220, h: 24, color: '#8ac6e3', ice: true },
+    { x: 680, y: 460, w: 220, h: 24, color: '#8ac6e3', ice: true },
+    { x: 950, y: 610, w: 330, h: 120, color: '#6ba8c9', ice: true },
+  ],
+  obstacles: [
+    { id: 'l6-i1', x: 490, y: 450, w: 50, h: 70, hp: 35, maxHp: 35, kind: 'ice', points: 90 },
+    { id: 'l6-i2', x: 1010, y: 540, w: 50, h: 70, hp: 35, maxHp: 35, kind: 'ice', points: 90 },
+  ],
+  enemies: [
+    { kind: 'frost', x: 440, y: 458, minX: 400, maxX: 570 },
+    { kind: 'frost', x: 1060, y: 548, minX: 980, maxX: 1140 },
+  ],
+  hazards: [
+    { kind: 'fallingRock', x: 580, y: 40, w: 34, h: 34, speed: 230, baseY: 40, ice: true },
+    { kind: 'pit', x: 340, y: 690, w: 610, h: 40 },
+  ],
+  switches: [
+    { id: 'l6-sw1', x: 820, y: 414, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
