@@ -308,6 +308,35 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 15: Level 10 - Final Hammer Champion
+LEVEL_DEFS.push({
+  id: 10,
+  name: 'Final Hammer Champion',
+  theme: 'boss',
+  sky: ['#14081a', '#3d1238'],
+  timeLimit: 180,
+  spawn: { x: 110, y: 520 },
+  hint: 'FINAL BOSS: Defeat the Hammer Champion! Use Heavy Smash [K] when he pauses.',
+  platforms: [
+    { x: 0, y: 610, w: 1280, h: 120, color: '#33223b' },
+    { x: 180, y: 470, w: 180, h: 22, color: '#4f355c' },
+    { x: 550, y: 390, w: 180, h: 22, color: '#4f355c' },
+    { x: 920, y: 470, w: 180, h: 22, color: '#4f355c' },
+  ],
+  obstacles: [
+    { id: 'l10-b1', x: 420, y: 540, w: 50, h: 70, hp: 60, maxHp: 60, kind: 'stone', points: 100 },
+    { id: 'l10-b2', x: 810, y: 540, w: 50, h: 70, hp: 60, maxHp: 60, kind: 'stone', points: 100 },
+  ],
+  enemies: [
+    { kind: 'boss', x: 900, y: 494, minX: 160, maxX: 1120 },
+  ],
+  hazards: [
+    { kind: 'spikes', x: 595, y: 590, w: 90, h: 20 },
+  ],
+  switches: [],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
