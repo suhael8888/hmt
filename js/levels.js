@@ -201,6 +201,41 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 12: Level 7 - Shadow Arena
+LEVEL_DEFS.push({
+  id: 7,
+  name: 'Shadow Arena',
+  theme: 'shadow',
+  sky: ['#09070f', '#1f1630'],
+  timeLimit: 115,
+  spawn: { x: 70, y: 520 },
+  hint: 'Defeat the shadow creatures and find both hidden switches!',
+  platforms: [
+    { x: 0, y: 610, w: 1280, h: 120, color: '#241c33' },
+    { x: 240, y: 480, w: 180, h: 22, color: '#392c52' },
+    { x: 540, y: 410, w: 200, h: 22, color: '#392c52' },
+    { x: 860, y: 480, w: 180, h: 22, color: '#392c52' },
+  ],
+  obstacles: [
+    { id: 'l7-c1', x: 310, y: 560, w: 50, h: 50, hp: 30, maxHp: 30, kind: 'crate', points: 60 },
+    { id: 'l7-c2', x: 920, y: 560, w: 50, h: 50, hp: 30, maxHp: 30, kind: 'crate', points: 60 },
+  ],
+  enemies: [
+    { kind: 'shadow', x: 420, y: 548, minX: 250, maxX: 620 },
+    { kind: 'shadow', x: 740, y: 548, minX: 540, maxX: 980 },
+    { kind: 'warrior', x: 600, y: 346, minX: 540, maxX: 700 },
+  ],
+  hazards: [
+    { kind: 'spikes', x: 480, y: 590, w: 90, h: 20 },
+    { kind: 'spikes', x: 760, y: 590, w: 90, h: 20 },
+  ],
+  switches: [
+    { id: 'l7-sw1', x: 290, y: 434, w: 34, h: 46, activated: false },
+    { id: 'l7-sw2', x: 930, y: 434, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
