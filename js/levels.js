@@ -135,6 +135,39 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 10: Level 5 - Volcanic Battlefield
+LEVEL_DEFS.push({
+  id: 5,
+  name: 'Volcanic Battlefield',
+  theme: 'volcano',
+  sky: ['#330e09', '#6b1d12'],
+  timeLimit: 130,
+  spawn: { x: 70, y: 520 },
+  hint: 'Avoid lava rivers and fire traps! Conserve hammer energy for heavy blows.',
+  platforms: [
+    { x: 0, y: 610, w: 260, h: 120, color: '#3b2421' },
+    { x: 380, y: 560, w: 180, h: 24, color: '#522c26' },
+    { x: 640, y: 500, w: 180, h: 24, color: '#522c26' },
+    { x: 920, y: 610, w: 360, h: 120, color: '#3b2421' },
+  ],
+  obstacles: [
+    { id: 'l5-r1', x: 430, y: 490, w: 54, h: 70, hp: 55, maxHp: 55, kind: 'stone', points: 100 },
+    { id: 'l5-r2', x: 970, y: 530, w: 54, h: 80, hp: 70, maxHp: 70, kind: 'metal', points: 120 },
+  ],
+  enemies: [
+    { kind: 'fire', x: 690, y: 438, minX: 640, maxX: 780 },
+    { kind: 'fire', x: 1040, y: 548, minX: 960, maxX: 1140 },
+  ],
+  hazards: [
+    { kind: 'lava', x: 260, y: 645, w: 660, h: 75 },
+    { kind: 'fireTrap', x: 490, y: 532, w: 42, h: 28 },
+  ],
+  switches: [
+    { id: 'l5-sw1', x: 750, y: 454, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
