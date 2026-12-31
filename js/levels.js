@@ -101,6 +101,40 @@ LEVEL_DEFS.push({
   gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
 });
 
+// Phase 9: Level 4 - Collapsing Fortress
+LEVEL_DEFS.push({
+  id: 4,
+  name: 'Collapsing Fortress',
+  theme: 'fortress',
+  sky: ['#262426', '#4a413e'],
+  timeLimit: 125,
+  spawn: { x: 70, y: 520 },
+  hint: 'Watch for collapsing stone bridges and falling rocks!',
+  platforms: [
+    { x: 0, y: 610, w: 280, h: 120, color: '#544e4a' },
+    { x: 320, y: 540, w: 150, h: 24, color: '#6e655f', collapsing: true },
+    { x: 520, y: 480, w: 170, h: 24, color: '#6e655f', collapsing: true },
+    { x: 740, y: 520, w: 180, h: 24, color: '#544e4a' },
+    { x: 960, y: 610, w: 320, h: 120, color: '#544e4a' },
+  ],
+  obstacles: [
+    { id: 'l4-s1', x: 200, y: 520, w: 50, h: 90, hp: 50, maxHp: 50, kind: 'stone', points: 90 },
+    { id: 'l4-s2', x: 800, y: 440, w: 54, h: 80, hp: 60, maxHp: 60, kind: 'stone', points: 90 },
+  ],
+  enemies: [
+    { kind: 'armored', x: 750, y: 452, minX: 740, maxX: 880 },
+    { kind: 'warrior', x: 1020, y: 546, minX: 960, maxX: 1130 },
+  ],
+  hazards: [
+    { kind: 'fallingRock', x: 420, y: 60, w: 36, h: 36, speed: 240, baseY: 60 },
+    { kind: 'fallingRock', x: 650, y: 180, w: 36, h: 36, speed: 280, baseY: 40 },
+  ],
+  switches: [
+    { id: 'l4-sw1', x: 870, y: 474, w: 34, h: 46, activated: false },
+  ],
+  gate: { x: 1170, y: 500, w: 68, h: 110, requiresEnemies: true, requiresSwitches: true },
+});
+
 export function getLevelCount() {
   return LEVEL_DEFS.length;
 }
